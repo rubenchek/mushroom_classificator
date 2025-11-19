@@ -1,0 +1,26 @@
+digraph {
+	rankdir=TB
+	A [label="Start
+Images: 142650
+Labels: 1954"]
+	B [label="Images: 14265
+Labels: 1015"]
+	C [label="Images: 26632
+Labels: 857"]
+	D [label="Outcome
+Images: 40897
+Labels: 1015"]
+	A -> B [label="Selection : 10% of valid images"]
+	A -> C [label="Upscaling labels < 100 valid images up to 50%"]
+	B -> D
+	C -> D
+	{
+		rank=same
+		C
+		D
+	}
+	{
+		rank=same
+		B
+	}
+}
