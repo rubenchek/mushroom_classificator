@@ -1,0 +1,19 @@
+Pour lancer 1.2.4 il faut avoir préalablement créer observations_avec_images_multiples_cleaned_classification.csv donc voici les étapes pour y parvenir :
+- Pour être sur d'avoie les mêmes modules, j'ai mis un req_vincent.txt à la racine de MARS24_CDS_MUSHROOM. Pour l'utiliser il faut exécuter pip install -r req_vincent.txt depuis le terminal en se mettant à la racine.
+- Dans le répertoire data\raw il faut les fichiers observations_1pGi0.csv, observations.csv, names.csv, images_observations.csv, MBlist.csv. Ils sont sur mon NAS dans le répertoire raw.
+- Lancer 1.2 - prend le fichier observations.csv, fait du nettoyage et ensuite crée des lignes en plus à partir de images_observations.csv puis sauvegarde le DataFrame
+- Lancer 1.2.1 - crée la table de correspondance à partir de MBlist et fait le nettoyage dans le DataFrame
+- Lancer 1.2.2 - transforme la table de correspondance grace au code de Ruben et l'applique au DataFrame
+- Lancer 1.2.3 - crée les graphes du nombre de photos par Family and co mais surtout retire les 'thumb_image_id' qui apparaissent plusieurs fois
+
+Dans 1.2.4 il y a deux blocs de téléchargement :
+- verification que les fichiers feathers n'existent pas, téléchargement des images, creation des fichiers feathers
+- ouverture des fichiers feathers existants, téléchargement des images manquantes, sauvegarde des fichiers modifiés
+
+Le premier est assez long à tourner (cela a pris plusieurs heures chez moi). Par contre le code est fait de telle façon que, si cela plante ou si vous interrompez, lorsque l'on relance il ne s'occupe que des feathers qui n'ont pas été encore créés.
+
+Le deuxième existe car j'ai mis une limite de timeout a 10 secondes pour éviter que le code n'attende trop longtemps avant d'abandonner les tentatives de téléchargement. Donc en fonction de la vitesse de votre connexion vous aurez peut-être à faire tourner le deuxième bloc plusieurs fois.
+
+Il y a plusieurs images qui n'existent pas sur le site, j'ai créé un fichier list_err_404.pkl (il est sur le NAS dans le répertoire processed et il faut mettre dans data\processed) cela permet au code de récupérer la liste des url non valides. Cela concerne les feathers photos_3, photos_13, photos_14 et photos_15. 
+
+Normalement au bout de d'un moment les images manquantes pour ces fichiers ne seront que celles de list_err_404 qui contient 108 url. J'ai été obligé de faire cela car je ne sais pas encore bien gérer les exceptions et l'erreur 404 arrête la boucle asynchrone.
